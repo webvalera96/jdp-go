@@ -8,8 +8,8 @@ import (
 
 var pipelineRE = regexp.MustCompile(`pipeline\s*\{`)
 
-// Parse reads a Jenkinsfile source and returns a Pipeline AST.
-// Semantic validation is in package validator; Parse only ensures syntactic structure.
+// Parse reads Jenkinsfile source and returns the declarative [ast.Pipeline] block.
+// It does not enforce semantic rules; use validator.Validate with the same src string.
 func Parse(src string) (*ast.Pipeline, error) {
 	if !pipelineRE.MatchString(src) {
 		return nil, &Error{Offset: 0, Message: "not a declarative pipeline: missing pipeline {}"}

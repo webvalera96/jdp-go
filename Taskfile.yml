@@ -1,0 +1,36 @@
+version: '3'
+
+vars:
+  GODOC_PORT: '6060'
+
+tasks:
+  default:
+    desc: List available tasks
+    cmds:
+      - task --list
+
+  build:
+    desc: Compile all packages and write the jdp CLI to bin/
+    cmds:
+      - go build -v ./...
+      - cmd: go build -v -o bin/jdp ./cmd/jdp
+        platforms: [linux, darwin, freebsd, openbsd]
+      - cmd: go build -v -o bin/jdp.exe ./cmd/jdp
+        platforms: [windows]
+
+  test:
+    desc: Run all Go tests
+    cmds:
+      - go test ./...
+
+  godoc:
+    desc: Start godoc (golang.org/x/tools) on http://127.0.0.1:{{.GODOC_PORT}} — browse /pkg/jdp-go/…
+    cmds:
+      - go run golang.org/x/tools/cmd/godoc@latest -http=127.0.0.1:{{.GODOC_PORT}}
+    interactive: true
+
+  check:
+    desc: Tests plus a release-style build of the CLI
+    cmds:
+      - task: test
+      - task: build

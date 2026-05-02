@@ -9,8 +9,9 @@ import (
 
 var declarativeRE = regexp.MustCompile(`pipeline\s*\{`)
 
-// Validate applies the same semantic rules as rtyler/jdp/src/lib.rs:
-// declarative probe, exactly one top-level agent and stages, each stage has steps/parallel/nested stages.
+// Validate applies the same rules as upstream jdp (declarative probe on src,
+// exactly one top-level agent and one stages block, and every stage must
+// contain steps, parallel, or nested stages, including inside parallel/nested).
 func Validate(src string, p *ast.Pipeline) error {
 	if p == nil {
 		return fmt.Errorf("nil pipeline")

@@ -2,7 +2,8 @@ package parser
 
 import "fmt"
 
-// Error is a parse error with a byte offset into the source.
+// Error is a parse failure at a byte offset in the original Jenkinsfile source.
+// Errors from [Parse] can be type-asserted to *Error for location details.
 type Error struct {
 	Offset  int
 	Message string

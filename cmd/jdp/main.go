@@ -1,3 +1,5 @@
+// Jdp is a small CLI: `jdp check <Jenkinsfile>` parses the file as declarative
+// pipeline and runs the same validation rules as package jdp-go/validator.
 package main
 
 import (
